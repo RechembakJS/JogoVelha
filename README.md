@@ -94,9 +94,9 @@ go run Velha.go
 - [x] Validação de entrada (0, 1 ou 2)
 - [x] Validação de posição ocupada
 - [x] Alternância de turnos
-- [ ] Verificação de vitória
-- [ ] Verificação de empate
-- [ ] Encerramento do jogo
+- [x] Verificação de vitória
+- [x] Verificação de empate
+- [x] Encerramento do jogo
 
 ## Conceitos de Go Aplicados
 
