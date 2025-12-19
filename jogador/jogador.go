@@ -4,11 +4,18 @@ import (
 	"fmt"
 )
 
+// Jogador representa um participante do jogo da velha.
+// Contém o nome do jogador e se ele joga com o símbolo X.
 type Jogador struct {
 	Nome     string
 	JogaComX bool
 }
 
+// NomeJogadores solicita os nomes e preferências dos dois jogadores via terminal.
+// Exibe uma mensagem de boas-vindas, pergunta o nome de cada jogador e
+// permite que o primeiro jogador escolha se deseja jogar com X ou O.
+// O segundo jogador automaticamente recebe o símbolo oposto.
+// Retorna dois Jogador: o primeiro e o segundo jogador configurados.
 func NomeJogadores() (Jogador, Jogador) {
 	var nome = "Jogador1"
 	var escolha string
@@ -41,6 +48,8 @@ func NomeJogadores() (Jogador, Jogador) {
 	return jogadorUm, jogadorDois
 }
 
+// OpcaoJogador retorna o símbolo do jogador baseado na sua escolha.
+// Se jogaComX for true, retorna "X". Caso contrário, retorna "O".
 func OpcaoJogador(jogaComX bool) string {
 	if jogaComX {
 		return "X"

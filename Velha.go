@@ -8,6 +8,11 @@ import (
 	"fmt"
 )
 
+// main é o ponto de entrada do jogo da velha.
+// Inicializa os jogadores, cria o tabuleiro vazio e controla
+// o loop principal do jogo, alternando entre os jogadores.
+// O jogo termina quando um jogador vence (3 símbolos alinhados)
+// ou quando ocorre empate (9 jogadas sem vencedor).
 func main() {
 	var jogador1, jogador2 = jogador.NomeJogadores()
 	var vencedor string
