@@ -2,82 +2,45 @@ package main
 
 import (
 	"JogoVelha/jogador"
+	"JogoVelha/partida"
 	"JogoVelha/tabuleiro"
+	"JogoVelha/tela"
 	"fmt"
 )
 
 func main() {
 	var jogador1, jogador2 = jogador.NomeJogadores()
-	fmt.Println(jogador1)
-	fmt.Println(jogador2)
+	var vencedor string
+	var jogadas = 0
 
-	posicoesTabuleiro := iniciaTabuleiroVazio()
+	posicoesTabuleiro := tabuleiro.IniciaTabuleiroVazio()
+	tela.LimparTela()
 	tabuleiro.DesenhaTabuleiro(posicoesTabuleiro)
 
 	for {
-		fazerJogada(jogador1, &posicoesTabuleiro)
+		vencedor = partida.FazerJogada(jogador1, &posicoesTabuleiro)
+		tela.LimparTela()
 		tabuleiro.DesenhaTabuleiro(posicoesTabuleiro)
+		jogadas++
 
-		fazerJogada(jogador2, &posicoesTabuleiro)
+		if vencedor == jogador.OpcaoJogador(jogador1.JogaComX) {
+			fmt.Println("O vencedor é o ", jogador1.Nome)
+			break
+		}
+
+		if jogadas >= 9 {
+			fmt.Println("Ninguém ganhou!")
+			break
+		}
+
+		vencedor = partida.FazerJogada(jogador2, &posicoesTabuleiro)
+		tela.LimparTela()
 		tabuleiro.DesenhaTabuleiro(posicoesTabuleiro)
-	}
+		jogadas++
 
-}
-
-func iniciaTabuleiroVazio() [3][3]string {
-	var p [3][3]string
-
-	for i := 0; i < 3; i++ {
-		for j := 0; j < 3; j++ {
-			p[i][j] = " "
-		}
-	}
-
-	return p
-}
-
-func validaOpcoes(o int) bool {
-	if o == 0 || o == 1 || o == 2 {
-		return true
-	}
-
-	return false
-}
-
-func validarPosicaoEscolhida(p string) bool {
-	return p == " "
-}
-
-func fazerJogada(j jogador.Jogador, tabuleiro *[3][3]string) {
-	var linha, coluna int
-	for {
-		for {
-			fmt.Print(j.Nome, ", escolha o número de uma linha: ")
-			fmt.Scanln(&linha)
-
-			if !validaOpcoes(linha) {
-				fmt.Println("A opção selecionada não é válida, tente novamente.")
-			} else {
-				break
-			}
-		}
-		for {
-			fmt.Print(j.Nome, ", agora escolha o número de uma coluna: ")
-			fmt.Scanln(&coluna)
-
-			if !validaOpcoes(coluna) {
-				fmt.Println("A opção selecionada não é válida, tente novamente.")
-			} else {
-				break
-			}
-		}
-
-		if !validarPosicaoEscolhida(tabuleiro[linha][coluna]) {
-			fmt.Println("A posição escolhida já foi preenchida!")
-		} else {
+		if vencedor == jogador.OpcaoJogador(jogador2.JogaComX) {
+			fmt.Println("O vencedor é o ", jogador2.Nome)
 			break
 		}
 	}
-
-	tabuleiro[linha][coluna] = jogador.OpcaoJogador(j.JogaComX)
 }
